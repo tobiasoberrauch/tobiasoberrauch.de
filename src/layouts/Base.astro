@@ -66,8 +66,6 @@ const nav = [
   { href: getPillarPath(locale, 'writing'), label: tr.nav.writing },
   { href: getPillarPath(locale, 'speaking'), label: tr.nav.speaking },
   { href: getPillarPath(locale, 'working'), label: tr.nav.working },
-  { href: pharmaPath(locale), label: 'Pharma' },
-  { href: getExtraPath(locale, 'pioneers'), label: tr.nav.pioneers },
   { href: getExtraPath(locale, 'about'), label: tr.nav.about },
 ];
 
@@ -209,7 +207,7 @@ const jsonLd = {
         {nav.map(({ href, label }) => (
           <a
             href={href}
-            class:list={[{ active: currentPath === href || (href !== getLocalePath(locale) && currentPath.startsWith(href)) }]}
+            class:list={[{ active: currentPath === href || (href !== getLocalePath(locale) && currentPath.startsWith(href)) || (href === getPillarPath(locale, 'working') && currentPath === pharmaPath(locale)) }]}
           >
             {label}
           </a>

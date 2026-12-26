@@ -1,7 +1,8 @@
 ---
 import { t } from '../i18n/translations';
 import { CONTACT_EMAIL } from '../config/site';
-import type { Locale } from '../i18n/config';
+import { getExtraPath, type Locale } from '../i18n/config';
+import { pioneers } from '../i18n/pioneers';
 
 interface Props {
   locale: Locale;
@@ -9,6 +10,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const p = t[locale].pages.about;
+const pio = pioneers[locale];
 
 const technologies = ['Python', 'TypeScript', 'Rust', 'Astro', 'RAG', 'Ollama', 'LLMs', 'Claude', 'Angular', 'SQLite'];
 const projects = [
@@ -60,6 +62,8 @@ const projects = [
         ))}
       </ul>
     </section>
+
+    <p class="about-more"><a href={getExtraPath(locale, 'pioneers')}>{pio.title} &rarr;</a></p>
   </div>
 
   <aside class="about-sidebar">

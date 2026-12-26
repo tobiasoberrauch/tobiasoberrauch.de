@@ -1,6 +1,7 @@
 ---
 import { t } from '../i18n/translations';
 import { getPillarPath, type Locale } from '../i18n/config';
+import { pharmaTeaser } from '../i18n/pharma';
 
 interface Props {
   locale: Locale;
@@ -62,6 +63,7 @@ const thesis = t[locale].thesis;
       <h3>{p.working.name}</h3>
       <p class="pillar-subtitle">{p.working.subtitle}</p>
       <p class="pillar-teaser">{p.working.teaser}</p>
+      <p class="pillar-focus">{pharmaTeaser[locale].badge}: {pharmaTeaser[locale].title}</p>
       <span class="pillar-cta">{p.working.cta} &rarr;</span>
     </a>
   </div>
@@ -196,6 +198,11 @@ const thesis = t[locale].thesis;
     color: var(--color-muted);
     margin: 0 0 1.25rem;
     flex: 1;
+  }
+  .pillar-focus {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin: 0 0 1rem;
   }
   .pillar-cta {
     font-size: 0.9rem;

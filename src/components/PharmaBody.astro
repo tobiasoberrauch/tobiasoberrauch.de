@@ -2,6 +2,8 @@
 import NewsletterSignup from './NewsletterSignup.astro';
 import { CONTACT_EMAIL } from '../config/site';
 import { pharma, type PharmaLocale } from '../i18n/pharma';
+import { t } from '../i18n/translations';
+import { getPillarPath } from '../i18n/config';
 
 interface Props {
   locale: PharmaLocale;
@@ -13,6 +15,7 @@ const p = pharma[locale];
 
 <article class="pharma">
   <header>
+    <p><a href={getPillarPath(locale, 'working')}>&larr; {t[locale].nav.working}</a></p>
     <span class="eyebrow">{p.eyebrow}</span>
     <h1>{p.title}</h1>
     <p class="lead">{p.lead}</p>
