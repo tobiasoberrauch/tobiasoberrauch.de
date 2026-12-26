@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import PharmaBody from '../../components/PharmaBody.astro';
+import { pharma } from '../../i18n/pharma';
+---
+
+<Base title={pharma.de.title} description={pharma.de.description} locale="de">
+  <PharmaBody locale="de" />
+</Base>

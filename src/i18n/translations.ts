@@ -120,7 +120,7 @@ export const t: Record<Locale, Translation> = {
       homeTitle: 'Tobias Oberrauch — Architekt des Verstehens',
     },
     hero: {
-      badge: 'KI · Geopolitik · Interkultur',
+      badge: 'KI · Pharma · Geopolitik · Interkultur',
       thesis: 'Architekt des',
       thesisName: 'Verstehens',
       subline:
@@ -288,6 +288,12 @@ export const t: Record<Locale, Translation> = {
               'Methodisch arbeite ich mit ABDJ-Discovery und der BMV-8-Validierung — derselben Methodik, die in den AII-Mandaten der Architektur-Praxis zum Einsatz kommt.',
             ],
           },
+          {
+            heading: 'Schwerpunkt Pharma',
+            body: [
+              'Als Experte für KI und Daten in der Pharmaindustrie werte ich öffentliche Studien- und Zulassungsdaten aus, mit Quelle für jede Aussage. Projekterfahrung bringe ich aus dem GxP-Reporting mit.',
+            ],
+          },
         ],
         whatHeading: 'Was ich hier mache',
         whatItems: [
@@ -323,7 +329,7 @@ export const t: Record<Locale, Translation> = {
       homeTitle: 'Tobias Oberrauch — Architect of Understanding',
     },
     hero: {
-      badge: 'AI · Geopolitics · Intercultural Judgment',
+      badge: 'AI · Pharma · Geopolitics · Intercultural Judgment',
       thesis: 'Architect of',
       thesisName: 'Understanding',
       subline:
@@ -491,6 +497,12 @@ export const t: Record<Locale, Translation> = {
               'Methodologically I work with ABDJ discovery and BMV-8 validation — the same framework that drives the AII mandates in the architecture practice.',
             ],
           },
+          {
+            heading: 'Focus: pharma',
+            body: [
+              'As an expert in AI and data for the pharmaceutical industry, I analyse public trial and approval data, with a source for every statement. My project experience includes GxP reporting.',
+            ],
+          },
         ],
         whatHeading: 'What I do here',
         whatItems: [
@@ -526,7 +538,7 @@ export const t: Record<Locale, Translation> = {
       homeTitle: 'Tobias Oberrauch — Architectus Intellegentiae',
     },
     hero: {
-      badge: 'Intellegentia artificialis · Geopolitica · Cultūs',
+      badge: 'Intellegentia artificialis · Medicamenta · Geopolitica · Cultūs',
       thesis: 'Architectus',
       thesisName: 'Intellegentiae',
       subline:
@@ -694,6 +706,12 @@ export const t: Record<Locale, Translation> = {
               'Methodice operor methodis ABDJ inventionis et BMV-8 probationis — eisdem methodis quas in mandatis AII architecturae adhibeo.',
             ],
           },
+          {
+            heading: 'De re medicamentaria',
+            body: [
+              'Peritus intellegentiae artificialis et datorum in re medicamentaria, data publica de studiis clinicis et approbationibus examino, fonte cuiusque sententiae addito.',
+            ],
+          },
         ],
         whatHeading: 'Quae hic agam',
         whatItems: [
@@ -729,7 +747,7 @@ export const t: Record<Locale, Translation> = {
       homeTitle: 'Τοβίας Ὀβερράουχ — Ἀρχιτέκτων τῆς Συνέσεως',
     },
     hero: {
-      badge: 'Τεχνητὴ νόησις · Πολιτικά · Πολιτισμός',
+      badge: 'Τεχνητὴ νόησις · Φαρμακευτική · Πολιτικά · Πολιτισμός',
       thesis: 'Ἀρχιτέκτων τῆς',
       thesisName: 'Συνέσεως',
       subline:
@@ -895,6 +913,12 @@ export const t: Record<Locale, Translation> = {
             body: [
               'Ἡγεμών εἰμι τῆς audius KI GmbH, θυγατρὸς τῆς audius SE. Ὡς ἐπιστάτης AI τῆς ὅλης ὁμάδος τῆς χρήσεως τῆς τεχνητῆς νοήσεως ἐπιμελοῦμαι.',
               'Μεθόδῳ χρῶμαι τῇ ABDJ εὑρέσει καὶ τῇ BMV-8 ἐξετάσει — ταῖς αὐταῖς μεθόδοις αἷς ἐν ταῖς ἐντολαῖς AII τῆς ἀρχιτεκτονικῆς πράξεως χρῶμαι.',
+            ],
+          },
+          {
+            heading: 'Περὶ τῆς φαρμακευτικῆς',
+            body: [
+              'Ἔμπειρος ὢν τῆς τεχνητῆς νοήσεως ἐν τῇ φαρμακευτικῇ, τὰ δημόσια περὶ δοκιμασιῶν καὶ ἐγκρίσεων δεδομένα ἐξετάζω, τὴν πηγὴν ἑκάστου λόγου προστιθείς.',
             ],
           },
         ],

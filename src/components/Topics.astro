@@ -1,6 +1,7 @@
 ---
 import { t } from '../i18n/translations';
 import { pioneers } from '../i18n/pioneers';
+import { pharmaPath, pharmaTeaser } from '../i18n/pharma';
 import { getExtraPath, type Locale } from '../i18n/config';
 
 interface Props {
@@ -20,6 +21,7 @@ const labels: Record<Locale, { heading: string; cta: string }> = {
 const l = labels[locale];
 
 const topics = [
+  { href: pharmaPath(locale), ...pharmaTeaser[locale] },
   {
     href: getExtraPath(locale, 'pioneers'),
     badge: pio.badge,
@@ -64,7 +66,7 @@ const topics = [
   }
   .topics-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 1.25rem;
   }
   .topic-card {

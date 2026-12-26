@@ -36,6 +36,10 @@ function urlFor(target: Locale): string {
   if (first === 'impressum' || first === 'datenschutz') {
     return target === 'de' ? pathname : getLocalePath(target);
   }
+  if (first === 'pharma') {
+    return target === 'de' || target === 'en' ? `/${target}/pharma/` : getLocalePath(target);
+  }
+  if (first === 'newsletter') return getLocalePath(target);
   if (slugToPillar[first]) {
     return getPillarPath(target, slugToPillar[first]);
   }

@@ -1,0 +1,114 @@
+---
+import NewsletterSignup from './NewsletterSignup.astro';
+import { CONTACT_EMAIL } from '../config/site';
+import { pharma, type PharmaLocale } from '../i18n/pharma';
+
+interface Props {
+  locale: PharmaLocale;
+}
+
+const { locale } = Astro.props;
+const p = pharma[locale];
+---
+
+<article class="pharma">
+  <header>
+    <span class="eyebrow">{p.eyebrow}</span>
+    <h1>{p.title}</h1>
+    <p class="lead">{p.lead}</p>
+    <a class="cta" href={`mailto:${CONTACT_EMAIL}?subject=Pharma`}>{p.contact}</a>
+  </header>
+
+  <section>
+    <h2>{p.helpHeading}</h2>
+    <div class="grid three">
+      {p.help.map((h) => <div class="card"><h3>{h.title}</h3><p>{h.body}</p></div>)}
+    </div>
+  </section>
+
+  <section>
+    <h2>{p.experienceHeading}</h2>
+    <p class="text">{p.experience}</p>
+  </section>
+
+  <section class="study">
+    <span class="eyebrow">{p.studyBadge}</span>
+    <h2>{p.studyHeading}</h2>
+    <p class="text">{p.studyQuestion}</p>
+
+    <h3>{p.dataHeading}</h3>
+    <div class="grid two">
+      {p.data.map((d) => (
+        <div class="card">
+          <h4><a href={d.href} target="_blank" rel="noopener">{d.name}</a></h4>
+          <p>{d.body}</p>
+        </div>
+      ))}
+    </div>
+
+    <h3>{p.methodHeading}</h3>
+    <ol class="grid four">
+      {p.method.map((m, i) => (
+        <li class="card"><span class="num">{i + 1}</span><h4>{m.title}</h4><p>{m.body}</p></li>
+      ))}
+    </ol>
+
+    <div class="grid two last">
+      <div>
+        <h3>{p.resultHeading}</h3>
+        <ul>{p.results.map((r) => <li>{r}</li>)}</ul>
+      </div>
+      <div>
+        <h3>{p.limitsHeading}</h3>
+        <p>{p.limits}</p>
+      </div>
+    </div>
+  </section>
+
+  <NewsletterSignup locale={locale} topic="pharma" eyebrow={p.eyebrow} title={p.newsletterTitle} body={p.newsletterBody} />
+</article>
+
+<style>
+  section { margin-top: 3.5rem; }
+  .eyebrow {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-accent);
+  }
+  h1 { max-width: 18ch; margin: 0 0 1.25rem; font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.08; letter-spacing: -0.03em; }
+  h2 { margin: 0 0 1.25rem; font-size: 1.7rem; }
+  h3 { margin: 0 0 0.6rem; font-size: 1.15rem; }
+  h4 { margin: 0 0 0.4rem; font-size: 1.02rem; }
+  .lead, .text { max-width: 68ch; line-height: 1.7; }
+  .lead { font-size: 1.12rem; }
+  .cta {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 0.85rem 1.6rem;
+    border-radius: 12px;
+    background: var(--color-accent);
+    color: white;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .cta:hover { background: var(--color-accent-hover); }
+  .grid { display: grid; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+  .two { grid-template-columns: repeat(2, 1fr); }
+  .three { grid-template-columns: repeat(3, 1fr); }
+  .four { grid-template-columns: repeat(4, 1fr); }
+  .card {
+    padding: 1.4rem;
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+  }
+  .card p { margin: 0; font-size: 0.96rem; line-height: 1.6; color: var(--color-text-soft); }
+  .study h3 { margin-top: 2.25rem; }
+  .num { display: block; margin-bottom: 0.5rem; font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; color: var(--color-accent); }
+  .last ul { margin: 0; padding-left: 1.2rem; }
+  .last li { margin-bottom: 0.4rem; }
+  @media (max-width: 960px) { .three, .four { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .two, .three, .four { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import { readConfirmToken } from '../../lib/newsletter/token';
+import { addContact } from '../../lib/newsletter/resend';
+import { texts } from '../../lib/newsletter/texts';
+
+export const prerender = false;
+
+// Schritt 2 des Double-Opt-in. Der Aufruf allein trägt niemanden ein: Mailprogramme
+// und Virenscanner öffnen Links automatisch. Erst der Klick auf den Knopf zählt.
+const token = Astro.url.searchParams.get('t') ?? '';
+const signup = readConfirmToken(token);
+const locale = signup?.locale ?? 'de';
+const c = texts[locale];
+
+let state: 'ask' | 'done' | 'invalid' | 'error' = signup ? 'ask' : 'invalid';
+if (signup && Astro.request.method === 'POST') {
+  state = (await addContact(signup).catch(() => false)) ? 'done' : 'error';
+}
+Astro.response.status = state === 'invalid' ? 400 : state === 'error' ? 502 : 200;
+Astro.response.headers.set('cache-control', 'no-store');
+Astro.response.headers.set('referrer-policy', 'same-origin');
+---
+
+<Base title={c.title} locale={locale} noindex singleLocale>
+  <section class="confirm">
+    <h1>{c.title}</h1>
+    <p role="status">{c[state]}</p>
+    {(state === 'ask' || state === 'error') && (
+      <form method="post">
+        <button type="submit">{c.button}</button>
+      </form>
+    )}
+  </section>
+</Base>
+
+<style>
+  .confirm { max-width: 620px; min-height: 40vh; }
+  .confirm p { margin: 1rem 0 1.5rem; }
+  .confirm button {
+    padding: 0.85rem 1.8rem;
+    border: 0;
+    border-radius: 12px;
+    background: var(--color-accent);
+    color: white;
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .confirm button:hover { background: var(--color-accent-hover); }
+</style>

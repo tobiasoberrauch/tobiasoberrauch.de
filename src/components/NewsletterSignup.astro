@@ -6,10 +6,20 @@ import { PRIVACY_PATH } from '../config/site';
 interface Props {
   locale: Locale;
   variant?: 'default' | 'inline' | 'panel';
+  topic?: 'general' | 'pharma';
+  eyebrow?: string;
+  title?: string;
+  body?: string;
 }
 
-const { locale, variant = 'default' } = Astro.props;
-const n = t[locale].newsletter;
+const { locale, variant = 'default', topic = 'general', ...custom } = Astro.props;
+const base = t[locale].newsletter;
+const n = {
+  ...base,
+  eyebrow: custom.eyebrow ?? base.eyebrow,
+  title: custom.title ?? base.title,
+  body: custom.body ?? base.body,
+};
 ---
 
 <section class:list={['newsletter', `newsletter--${variant}`]} aria-labelledby={`newsletter-${locale}`}>
@@ -24,6 +34,7 @@ const n = t[locale].newsletter;
       action="#"
       method="post"
       data-locale={locale}
+      data-topic={topic}
       aria-label={n.title}
     >
       <label class="visually-hidden" for={`newsletter-email-${locale}`}>{n.emailLabel}</label>
@@ -169,12 +180,6 @@ const n = t[locale].newsletter;
     la: 'Gratias tibi ago. Inscriptionem tuam epistula quae mox veniet confirma.',
     grc: 'Χάριν σοι ἔχω. Τὴν ἐπιγραφήν σου διὰ τῆς ἐπιστολῆς ἥτις τάχα ἥξει βεβαίωσον.',
   };
-  const alreadyMsg: Record<Lang, string> = {
-    de: 'Du stehst bereits auf der Liste. Danke.',
-    en: 'You are already on the list. Thank you.',
-    la: 'Iam in numero es. Gratias tibi ago.',
-    grc: 'Ἤδη ἐν τῷ καταλόγῳ εἶ. Χάριν σοι ἔχω.',
-  };
   const errorMsg: Record<Lang, string> = {
     de: 'Etwas ist schiefgegangen. Bitte später erneut versuchen.',
     en: 'Something went wrong. Please try again later.',
@@ -229,11 +234,11 @@ const n = t[locale].newsletter;
         const res = await fetch('/api/subscribe', {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ email, locale: lang }),
+          body: JSON.stringify({ email, locale: lang, topic: f.dataset.topic }),
         });
         const data = await res.json().catch(() => ({}));
         if (res.ok && data.ok) {
-          showStatus(data.alreadySubscribed ? alreadyMsg[lang] : successMsg[lang], 'success');
+          showStatus(successMsg[lang], 'success');
           emailInput.value = '';
         } else {
           showStatus(errorMsg[lang], 'error');

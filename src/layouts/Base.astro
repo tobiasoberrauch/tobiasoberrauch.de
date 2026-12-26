@@ -6,6 +6,7 @@ import '@fontsource-variable/outfit';
 import Analytics from '@vercel/analytics/astro';
 import LanguageSwitcher from '../components/LanguageSwitcher.astro';
 import { t } from '../i18n/translations';
+import { pharmaPath } from '../i18n/pharma';
 import { CONTACT_EMAIL, IMPRINT_PATH, PRIVACY_PATH } from '../config/site';
 import {
   getLocalePath,
@@ -24,7 +25,8 @@ const openpanelApi = import.meta.env.PUBLIC_OPENPANEL_API ?? 'https://api.openpa
 // Communitas: member-area routes must carry NO trackers (Spec FR-008).
 // Public /communitas/ pages keep analytics on — only the authenticated area
 // is shielded.
-const isMemberArea = Astro.url.pathname.startsWith('/communitas-mitglied');
+// Dasselbe gilt für die Newsletter-Bestätigung, deren Link ein Token enthält.
+const isMemberArea = /^\/(communitas-mitglied|newsletter)/.test(Astro.url.pathname);
 
 interface Props {
   title: string;
@@ -64,13 +66,14 @@ const nav = [
   { href: getPillarPath(locale, 'writing'), label: tr.nav.writing },
   { href: getPillarPath(locale, 'speaking'), label: tr.nav.speaking },
   { href: getPillarPath(locale, 'working'), label: tr.nav.working },
+  { href: pharmaPath(locale), label: 'Pharma' },
   { href: getExtraPath(locale, 'pioneers'), label: tr.nav.pioneers },
   { href: getExtraPath(locale, 'about'), label: tr.nav.about },
 ];
 
 // Build hreflang alternates for SEO
 const alternates: { lang: string; href: string }[] = (
-  ['de', 'en', 'la', 'grc'] as Locale[]
+  (/^\/(de|en)\/pharma\b/.test(currentPath) ? ['de', 'en'] : ['de', 'en', 'la', 'grc']) as Locale[]
 ).map((loc) => {
   const stripped = currentPath
     .replace(/^\/(de|en|grc)/, '')
@@ -112,6 +115,7 @@ const jsonLd = {
       ],
       knowsAbout: [
         'Künstliche Intelligenz',
+        'KI und Daten in der Pharmaindustrie',
         'Geopolitik',
         'Interkulturelle Verständigung',
         'KI-Souveränität',
