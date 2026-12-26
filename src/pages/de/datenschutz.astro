@@ -1,0 +1,87 @@
+---
+import Base from '../../layouts/Base.astro';
+import { CONTACT_EMAIL, IMPRINT_PATH } from '../../config/site';
+
+const usesOpenPanel = Boolean(import.meta.env.PUBLIC_OPENPANEL_CLIENT_ID);
+---
+
+<Base title="Datenschutz" description="Datenschutzerklärung von tobiasoberrauch.de" locale="de" noindex singleLocale>
+  <article class="legal">
+    <h1>Datenschutzerklärung</h1>
+
+    <h2>Verantwortlicher</h2>
+    <p>
+      Tobias Oberrauch, <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+      Die Anschrift steht im <a href={IMPRINT_PATH}>Impressum</a>.
+    </p>
+
+    <h2>Aufruf der Website</h2>
+    <p>
+      Die Website wird bei Vercel Inc. (USA) gehostet. Beim Aufruf verarbeitet Vercel technisch notwendige
+      Verbindungsdaten wie IP-Adresse, Zeitpunkt, aufgerufene Seite und Browsertyp, um die Seite auszuliefern
+      und abzusichern. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Das berechtigte Interesse liegt im
+      sicheren und zuverlässigen Betrieb. Die Schriftarten liegen auf dem eigenen Server.
+    </p>
+
+    <h2>Reichweitenmessung</h2>
+    <p>
+      Mit Vercel Web Analytics werden Seitenaufrufe ohne Cookies ausgewertet, etwa nach Seite, Herkunft des
+      Besuchs, Land und Gerätetyp. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.
+      Das berechtigte Interesse liegt darin, das Angebot zu verbessern.
+    </p>
+    {usesOpenPanel && (
+      <p>
+        Zusätzlich wird OpenPanel eingesetzt. Der Dienst erfasst Seitenaufrufe und Klicks auf ausgehende Links.
+      </p>
+    )}
+
+    <h2>Newsletter</h2>
+    <p>
+      Für den Newsletter werden deine E-Mail-Adresse und die gewählte Sprache beim Versanddienstleister Resend
+      (USA) gespeichert. Rechtsgrundlage ist deine Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO. Du kannst sie
+      jederzeit mit Wirkung für die Zukunft widerrufen, per Abmeldung oder per E-Mail. Danach wird deine Adresse
+      nicht mehr für den Versand verwendet.
+    </p>
+
+    <h2>Kontakt per E-Mail</h2>
+    <p>
+      Wenn du schreibst, werden deine Angaben verwendet, um die Anfrage zu beantworten. Rechtsgrundlage ist
+      Art. 6 Abs. 1 lit. b oder f DSGVO. Die Daten werden gelöscht, sobald sie nicht mehr gebraucht werden und
+      keine Aufbewahrungspflicht besteht.
+    </p>
+
+    <h2>Buch-Assistent</h2>
+    <p>
+      Fragen, die du im Buch-Assistenten eingibst, werden zur Beantwortung an die Schnittstelle
+      api.tobiasoberrauch.de übertragen. Bitte gib dort keine personenbezogenen Daten ein.
+    </p>
+
+    <h2>Communitas Cotidiana</h2>
+    <p>
+      Bei Bewerbung und Mitgliedschaft werden Name, E-Mail-Adresse, deine Antworten sowie Angaben zu
+      Mitgliedschaft und Zahlung verarbeitet. Eingesetzt werden Neon (Datenbank), Stripe (Zahlung), Resend
+      (E-Mail) und Vercel (Hosting). Rechtsgrundlagen sind Art. 6 Abs. 1 lit. a und b DSGVO. Einträge im privaten
+      Schreibraum und Nachrichten in Briefkreisen werden im Browser verschlüsselt und sind für den Betreiber
+      nicht lesbar. Für die Anmeldung im Mitgliederbereich wird ein technisch notwendiges Cookie gesetzt.
+    </p>
+
+    <h2>Übermittlung in die USA</h2>
+    <p>
+      Einzelne Dienstleister haben ihren Sitz in den USA oder können dort Daten verarbeiten. Die Übermittlung
+      richtet sich nach Art. 44 ff. DSGVO.
+    </p>
+
+    <h2>Deine Rechte</h2>
+    <p>
+      Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung,
+      Datenübertragbarkeit und Widerspruch. Eine E-Mail genügt. Außerdem kannst du dich bei einer
+      Aufsichtsbehörde beschweren, zum Beispiel beim Landesbeauftragten für den Datenschutz und die
+      Informationsfreiheit Baden-Württemberg.
+    </p>
+  </article>
+</Base>
+
+<style>
+  .legal { max-width: 720px; }
+  .legal h2 { font-size: 1.25rem; margin-top: 2rem; }
+</style>

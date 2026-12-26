@@ -76,10 +76,6 @@ interface GiftednessPage {
   topics: { title: string; body: string }[];
   articlesHeading: string;
   articlesGermanOnly: string;
-  ctaTitle: string;
-  ctaBody: string;
-  ctaButton: string;
-  ctaEmail: string;
 }
 
 interface LabPage {
@@ -101,7 +97,6 @@ interface AboutPage {
   badge: string;
   name: string;
   role: string;
-  location: string;
   sections: { heading: string; body: string[] }[];
   whatHeading: string;
   whatItems: string[];
@@ -184,22 +179,22 @@ export const t: Record<Locale, Translation> = {
       languageLabel: 'Sprache',
     },
     footer: {
-      tagline: 'Tobias Oberrauch · Holzmaden · Architekt des Verstehens',
+      tagline: 'Tobias Oberrauch · Architekt des Verstehens',
       imprint: 'Impressum',
       privacy: 'Datenschutz',
     },
     pages: {
       writing: {
         title: 'Schreiben',
-        lead: 'Schriftliche Arbeit ist die unterste, breiteste Schicht der Architektur: frei zugänglich, autoritätsbildend, an alle anderen Schichten angebunden.',
+        lead: 'Newsletter, Essays und ein Buch in Arbeit: frei zugängliche Texte zu KI, Souveränität und kulturellem Verstehen.',
         sections: [
           {
             heading: 'Architektur des Verstehens — Newsletter',
-            body: 'Wöchentliche Lagebewertung (~800 Wörter) und längerer Essay alle vier bis sechs Wochen. Register: testierend, nicht prophezeiend. Thema: KI, Souveränität, deutsch-europäisches Verstehen. Zweisprachig DE/EN.',
+            body: 'Wöchentliche Lagebewertung (~800 Wörter) und längerer Essay alle vier bis sechs Wochen. Thema: KI, Souveränität, deutsch-europäisches Verstehen. Zweisprachig DE/EN.',
           },
           {
             heading: 'Jahresbericht',
-            body: 'AI Sovereignty & Understanding Outlook — jährliche Bestandsaufnahme zu KI, europäischer Souveränität und geopolitischer Asymmetrie. Erscheinungstermin Januar, kostenlos, als Vertriebsanker konzipiert.',
+            body: 'AI Sovereignty & Understanding Outlook — jährliche Bestandsaufnahme zu KI, europäischer Souveränität und geopolitischer Asymmetrie. Erscheint im Januar, kostenlos.',
           },
           {
             heading: 'Buch',
@@ -227,7 +222,7 @@ export const t: Record<Locale, Translation> = {
       },
       working: {
         title: 'Arbeiten',
-        lead: 'Beratende Arbeit ist die engste und wertvollste Schicht: kapazitätsbegrenzt, mündlich, vertraulich. Hier wird Methodik geliefert, nicht Information.',
+        lead: 'Beratung auf Vorstandsebene: persönlich, vertraulich und auf wenige Mandate begrenzt.',
         sections: [
           {
             heading: 'Audius Intelligence Insights (AII)',
@@ -235,28 +230,23 @@ export const t: Record<Locale, Translation> = {
           },
           {
             heading: 'Proximity-Beratung',
-            body: 'Dauerhafte CEO-Beratung außerhalb der audius KI GmbH: 8–15 Mandate parallel, vertraulicher Roster, mündliche Lieferung, monatliche Schriftbriefings, in-person Termine 2–4 pro Jahr.',
+            body: 'Dauerhafte, vertrauliche Begleitung von CEOs: persönliche Gespräche, monatliche schriftliche Briefings und gemeinsame Termine vor Ort.',
           },
           {
             heading: 'Aufsichts- & Beiratsmandate',
-            body: 'Bei Mittelstand und Familienunternehmen mit KI-Transformations-Bedarf. Vorausgesetzt: glaubhafte Distanz zum audius-Tagesgeschäft, publizistische Stimme, methodische Substanz.',
-          },
-          {
-            heading: 'Hochbegabung & humanistische Tiefe',
-            body: 'Ehrenamtliches Engagement als Elterngruppenleiter beim LVH Baden-Württemberg, gemeinsam mit meiner Frau Arkan. Die Auseinandersetzung mit Hochbegabung, Intelligenzforschung und Sprache ist kein Nebenschauplatz — sie ist das humanistische Fundament der Architekt-These.',
+            body: 'Für Mittelstand und Familienunternehmen, die KI in ihr Geschäft bringen: unabhängiges Urteil, erprobte Methodik und Erfahrung aus der Umsetzung.',
           },
         ],
       },
       giftedness: {
         title: 'Neurodivergenz',
-        badge: 'Wissen & Erfahrung',
-        lead: 'Informationen, Recherchen und persönliche Erfahrungen zum Thema Neurodivergenz — Hochbegabung, ADHS, Autismus und andere Formen des Andersdenkens bei Kindern und Erwachsenen. Als Elterngruppenleiter beim LVH Baden-Württemberg sammle ich hier Wissen für Familien.',
+        badge: 'Wissen',
+        lead: 'Hintergrundwissen zu Neurodivergenz: Hochbegabung, ADHS, Autismus und andere Formen des Andersdenkens, auf Grundlage der Forschung.',
         statsTitle: 'Neurodivergenz in Zahlen',
         stats: [
           { label: 'der Bevölkerung neurodivergent', value: '15–20 %' },
           { label: 'Hochbegabung (IQ 130+)', value: '2 %' },
           { label: 'ADHS bei Kindern', value: '~5 %' },
-          { label: 'Familien im LVH', value: '320' },
         ],
         topicsHeading: 'Themenbereiche',
         topics: [
@@ -267,21 +257,17 @@ export const t: Record<Locale, Translation> = {
         ],
         articlesHeading: 'Artikel',
         articlesGermanOnly: 'Die Fachartikel werden derzeit auf Deutsch geführt.',
-        ctaTitle: 'Du suchst Austausch?',
-        ctaBody: 'Die Elterngruppe Nürtingen / Kirchheim-Teck trifft sich regelmäßig zum Spielen und Reden.',
-        ctaButton: 'Kontakt aufnehmen →',
-        ctaEmail: 'elterngruppe-nuertingen@lvh-bw.de',
       },
       lab: {
         title: 'Lab',
         badge: 'Werkstatt',
         lead: 'Prototypen, interaktive Visualisierungen und Experimente. Alles, was ich ausprobiere und zeigen möchte — auf dem Weg zur produktisierten Intelligenz.',
         demoBadge: 'Live Demo',
-        demoTitle: 'Wissens-Netzwerk Hochbegabung',
-        demoBody: 'Ein interaktiver Force-Graph, der die Zusammenhänge rund um Hochbegabung visualisiert. Knoten lassen sich mit der Maus ziehen.',
+        demoTitle: 'Themennetz Architektur des Verstehens',
+        demoBody: 'Ein interaktiver Force-Graph, der zeigt, wie KI, Souveränität und Verstehen zusammenhängen. Knoten lassen sich mit der Maus ziehen.',
         experimentsHeading: 'Experimente',
         experiments: [
-          { title: 'Interaktive D3.js-Charts', body: 'Animierte Datenvisualisierungen zu Hochbegabung-Statistiken in Baden-Württemberg.', tech: ['D3.js', 'React', 'SVG'] },
+          { title: 'Interaktive D3.js-Charts', body: 'Animierte Datenvisualisierungen zum Anfassen.', tech: ['D3.js', 'React', 'SVG'] },
           { title: 'KI-Prototypen', body: 'Kleine intelligente Tools — vom Chatbot bis zum automatischen Dokumentenversteher.', tech: ['TypeScript', 'Claude API', 'Astro'] },
           { title: 'Architektur-Diagramme', body: 'Interaktive System-Visualisierungen, Flowcharts und Infografiken zu meinen Projekten.', tech: ['Mermaid', 'Canvas', 'CSS'] },
         ],
@@ -291,23 +277,15 @@ export const t: Record<Locale, Translation> = {
       },
       about: {
         title: 'Über mich',
-        badge: 'Persönlich',
+        badge: 'Profil',
         name: 'Tobias Oberrauch',
-        role: 'Architekt des Verstehens · KI-Beauftragter bei audius',
-        location: 'Holzmaden, Baden-Württemberg',
+        role: 'CEO audius KI GmbH · Group AI Officer audius SE',
         sections: [
           {
             heading: 'Beruflich',
             body: [
-              'Als KI-Beauftragter bei audius verantworte ich den verantwortungsvollen Einsatz künstlicher Intelligenz im Unternehmen. Dabei stehen ethische Aspekte, Datenschutz und Innovationskraft im Fokus.',
+              'Als CEO führe ich die audius KI GmbH, die KI-Tochter der börsennotierten audius SE. Als Group AI Officer verantworte ich den Einsatz künstlicher Intelligenz in der gesamten Gruppe.',
               'Methodisch arbeite ich mit ABDJ-Discovery und der BMV-8-Validierung — derselben Methodik, die in den AII-Mandaten der Architektur-Praxis zum Einsatz kommt.',
-            ],
-          },
-          {
-            heading: 'Hochbegabung & Engagement',
-            body: [
-              'Seit Januar 2026 leite ich gemeinsam mit meiner Frau Arkan die Elterngruppe Nürtingen / Kirchheim-Teck des Landesverbands Hochbegabung Baden-Württemberg.',
-              'Das Thema Hochbegabung ist nicht Nebenbeschäftigung — es ist die humanistische Tiefe, aus der die Architekt-These überhaupt erst plausibel wird.',
             ],
           },
         ],
@@ -320,10 +298,8 @@ export const t: Record<Locale, Translation> = {
         ],
         steckbriefHeading: 'Steckbrief',
         steckbrief: [
-          { label: 'Rolle', value: 'Architekt des Verstehens' },
-          { label: 'Operative Basis', value: 'audius KI GmbH' },
-          { label: 'Standort', value: 'Holzmaden' },
-          { label: 'Ehrenamt', value: 'EG-Leiter LVH-BW' },
+          { label: 'Rolle', value: 'CEO audius KI GmbH' },
+          { label: 'Gruppe', value: 'Group AI Officer audius SE' },
           { label: 'Auf GitHub seit', value: '2010' },
           { label: 'Repos', value: '97+' },
           { label: 'LinkedIn', value: '6.200+ Follower' },
@@ -406,22 +382,22 @@ export const t: Record<Locale, Translation> = {
       languageLabel: 'Language',
     },
     footer: {
-      tagline: 'Tobias Oberrauch · Holzmaden · Architect of Understanding',
+      tagline: 'Tobias Oberrauch · Architect of Understanding',
       imprint: 'Imprint',
       privacy: 'Privacy',
     },
     pages: {
       writing: {
         title: 'Writing',
-        lead: 'Written work is the lowest, broadest layer of the architecture: openly accessible, authority-building, connected to every layer above it.',
+        lead: 'A newsletter, essays and a book in progress: freely accessible writing on AI, sovereignty and cultural understanding.',
         sections: [
           {
             heading: 'Architecture of Understanding — Newsletter',
-            body: 'A weekly assessment (~800 words) and a longer essay every four to six weeks. Register: testifying, not prophetic. Subject: AI, sovereignty, the German–European deficit of mutual understanding. Bilingual EN/DE.',
+            body: 'A weekly assessment (~800 words) and a longer essay every four to six weeks. Subject: AI, sovereignty, the German–European deficit of mutual understanding. Bilingual EN/DE.',
           },
           {
             heading: 'Annual outlook',
-            body: 'AI Sovereignty & Understanding Outlook — an annual stocktaking on AI, European sovereignty and geopolitical asymmetry. Published every January, free, designed as a distribution anchor.',
+            body: 'AI Sovereignty & Understanding Outlook — an annual stocktaking on AI, European sovereignty and geopolitical asymmetry. Published every January, free of charge.',
           },
           {
             heading: 'Book',
@@ -449,7 +425,7 @@ export const t: Record<Locale, Translation> = {
       },
       working: {
         title: 'Working',
-        lead: 'Advisory work is the narrowest and most valuable layer: capacity-limited, oral, confidential. Method is delivered here, not information.',
+        lead: 'Advisory at board level: personal, confidential and limited to a small number of mandates.',
         sections: [
           {
             heading: 'Audius Intelligence Insights (AII)',
@@ -457,28 +433,23 @@ export const t: Record<Locale, Translation> = {
           },
           {
             heading: 'Proximity advisory',
-            body: 'Continuous CEO advisory outside the operating role: 8–15 mandates in parallel, confidential roster, oral delivery, monthly written briefings, two to four in-person sessions per year.',
+            body: 'Continuous, confidential support for CEOs: personal conversations, monthly written briefings and in-person sessions.',
           },
           {
             heading: 'Supervisory & advisory boards',
-            body: 'With Mittelstand and family enterprises requiring AI transformation. Prerequisites: credible independence from the operating role, public voice, methodological substance.',
-          },
-          {
-            heading: 'Giftedness & humanistic depth',
-            body: 'Volunteer role as parents-group leader at LVH Baden-Württemberg, with my wife Arkan. The engagement with giftedness, intelligence research and language is not a side stage — it is the humanistic foundation of the architect thesis.',
+            body: 'For Mittelstand and family enterprises bringing AI into their business: independent judgment, proven method and hands-on delivery experience.',
           },
         ],
       },
       giftedness: {
         title: 'Neurodivergence',
-        badge: 'Knowledge & experience',
-        lead: 'Information, research and personal experience on neurodivergence — giftedness, ADHD, autism and other ways of thinking differently, in children and adults. As a parents-group leader at LVH Baden-Württemberg, I gather knowledge here for families.',
+        badge: 'Knowledge',
+        lead: 'Background on neurodivergence: giftedness, ADHD, autism and other ways of thinking differently, grounded in research.',
         statsTitle: 'Neurodivergence by the numbers',
         stats: [
           { label: 'of the population neurodivergent', value: '15–20 %' },
           { label: 'giftedness (IQ 130+)', value: '2 %' },
           { label: 'ADHD in children', value: '~5 %' },
-          { label: 'families at LVH', value: '320' },
         ],
         topicsHeading: 'Areas',
         topics: [
@@ -489,21 +460,17 @@ export const t: Record<Locale, Translation> = {
         ],
         articlesHeading: 'Articles',
         articlesGermanOnly: 'The full articles are currently published in German.',
-        ctaTitle: 'Looking for exchange?',
-        ctaBody: 'The Nürtingen / Kirchheim-Teck parents group meets regularly to play and to talk.',
-        ctaButton: 'Get in touch →',
-        ctaEmail: 'elterngruppe-nuertingen@lvh-bw.de',
       },
       lab: {
         title: 'Lab',
         badge: 'Workshop',
         lead: 'Prototypes, interactive visualisations and experiments. Everything I try out and want to show — on the way to productised intelligence.',
         demoBadge: 'Live demo',
-        demoTitle: 'Giftedness knowledge graph',
-        demoBody: 'An interactive force graph that visualises connections around giftedness. Drag the nodes with the mouse.',
+        demoTitle: 'Topic network: Architecture of Understanding',
+        demoBody: 'An interactive force graph showing how AI, sovereignty and understanding connect. Drag the nodes with the mouse.',
         experimentsHeading: 'Experiments',
         experiments: [
-          { title: 'Interactive D3.js charts', body: 'Animated data visualisations on giftedness statistics in Baden-Württemberg.', tech: ['D3.js', 'React', 'SVG'] },
+          { title: 'Interactive D3.js charts', body: 'Animated data visualisations you can explore.', tech: ['D3.js', 'React', 'SVG'] },
           { title: 'AI prototypes', body: 'Small intelligent tools — from chatbot to automatic document understanding.', tech: ['TypeScript', 'Claude API', 'Astro'] },
           { title: 'Architecture diagrams', body: 'Interactive system visualisations, flowcharts and infographics for my projects.', tech: ['Mermaid', 'Canvas', 'CSS'] },
         ],
@@ -513,23 +480,15 @@ export const t: Record<Locale, Translation> = {
       },
       about: {
         title: 'About',
-        badge: 'Personal',
+        badge: 'Profile',
         name: 'Tobias Oberrauch',
-        role: 'Architect of Understanding · AI Lead at audius',
-        location: 'Holzmaden, Baden-Württemberg',
+        role: 'CEO of audius KI GmbH · Group AI Officer of audius SE',
         sections: [
           {
             heading: 'Professional',
             body: [
-              'As AI Lead at audius, I own the responsible deployment of artificial intelligence in the company. The focus is on ethical considerations, data protection and innovation.',
+              'As CEO I lead audius KI GmbH, the AI subsidiary of the publicly listed audius SE. As Group AI Officer I am responsible for the use of artificial intelligence across the group.',
               'Methodologically I work with ABDJ discovery and BMV-8 validation — the same framework that drives the AII mandates in the architecture practice.',
-            ],
-          },
-          {
-            heading: 'Giftedness & engagement',
-            body: [
-              'Since January 2026 I have been leading the Nürtingen / Kirchheim-Teck parents group of LVH Baden-Württemberg with my wife Arkan.',
-              'The topic of giftedness is not a side interest — it is the humanistic depth out of which the architect thesis becomes plausible in the first place.',
             ],
           },
         ],
@@ -542,10 +501,8 @@ export const t: Record<Locale, Translation> = {
         ],
         steckbriefHeading: 'In brief',
         steckbrief: [
-          { label: 'Role', value: 'Architect of Understanding' },
-          { label: 'Operating base', value: 'audius KI GmbH' },
-          { label: 'Location', value: 'Holzmaden' },
-          { label: 'Volunteer', value: 'Parents-group lead, LVH-BW' },
+          { label: 'Role', value: 'CEO, audius KI GmbH' },
+          { label: 'Group', value: 'Group AI Officer, audius SE' },
           { label: 'On GitHub since', value: '2010' },
           { label: 'Repos', value: '97+' },
           { label: 'LinkedIn', value: '6,200+ followers' },
@@ -628,22 +585,22 @@ export const t: Record<Locale, Translation> = {
       languageLabel: 'Lingua',
     },
     footer: {
-      tagline: 'Tobias Oberrauch · Holzmaden · Architectus Intellegentiae',
+      tagline: 'Tobias Oberrauch · Architectus Intellegentiae',
       imprint: 'Index editoris',
       privacy: 'De privatis tuendis',
     },
     pages: {
       writing: {
         title: 'Scriptura',
-        lead: 'Opus scriptum est stratum imum atque latissimum architecturae: patens omnibus, auctoritatem creans, omnibus stratis supra adnexum.',
+        lead: 'Epistula, commentationes et liber in paratione: scripta omnibus patentia de intellegentia artificiali, libertate civitatum et mutuo culturarum intellectu.',
         sections: [
           {
             heading: 'Architectura Intellegentiae — Epistula',
-            body: 'Aestimatio hebdomadaria (circiter octingenta verba) et commentatio longior singulis quattuor vel sex hebdomadibus. Modus dicendi: testificans, non vaticinans. Argumentum: intellegentia artificialis, libertas civitatum, defectus mutui intellectus inter Germanos et Europam.',
+            body: 'Aestimatio hebdomadaria (circiter octingenta verba) et commentatio longior singulis quattuor vel sex hebdomadibus. Argumentum: intellegentia artificialis, libertas civitatum, defectus mutui intellectus inter Germanos et Europam.',
           },
           {
             heading: 'Liber annuus',
-            body: 'AI Sovereignty & Understanding Outlook — annua recensio de intellegentia artificiali, libertate Europaea, et asymmetria geopolitica. Mense Ianuario editur, gratis, ut ancora distributionis.',
+            body: 'AI Sovereignty & Understanding Outlook — annua recensio de intellegentia artificiali, libertate Europaea, et asymmetria geopolitica. Mense Ianuario gratis editur.',
           },
           {
             heading: 'Liber',
@@ -671,7 +628,7 @@ export const t: Record<Locale, Translation> = {
       },
       working: {
         title: 'Opera',
-        lead: 'Opus consultivum est stratum angustissimum et pretiosissimum: capacitate limitatum, ore traditum, secretum. Hic methodus traditur, non informatio.',
+        lead: 'Consilium summis ducibus datum: privatum, secretum, paucis mandatis limitatum.',
         sections: [
           {
             heading: 'Audius Intelligence Insights (AII)',
@@ -679,28 +636,23 @@ export const t: Record<Locale, Translation> = {
           },
           {
             heading: 'Consilium proximum',
-            body: 'Consilium continuum duci societatis extra munus operandi: octo ad quindecim mandata pariter, album secretum, traditio orata, commentaria mensurua scripta, conventus in persona bis vel quater per annum.',
+            body: 'Consilium continuum et secretum ducibus societatum: colloquia privata, commentaria menstrua scripta, conventus coram habiti.',
           },
           {
             heading: 'Munera consilio vigilantiae et consultandi',
-            body: 'In negotiatoribus mediis et societatibus familiaribus quae transformationem AI requirunt. Praerequisita: credibilis independentia ab opere operativo, vox publica, substantia methodica.',
-          },
-          {
-            heading: 'De ingeniositate et humanitate',
-            body: 'Munus voluntarium ducis circuli parentum apud LVH Baden-Württemberg, cum uxore mea Arkan. Studium ingeniositatis, investigationis intellectus, et linguae non est scaena secundaria — est fundamentum humanitatis sententiae architecti.',
+            body: 'Negotiatoribus mediis et societatibus familiaribus quae intellegentiam artificialem in negotia sua inducunt: iudicium liberum, methodus probata, usus rerum.',
           },
         ],
       },
       giftedness: {
         title: 'Neurodiversitas',
-        badge: 'Scientia et Experientia',
-        lead: 'Notitiae, investigationes et experientiae privatae de neurodiversitate — de ingenio, ADHS, autismo aliisque modis aliter cogitandi apud infantes et adultos. Ut dux circuli parentum apud LVH Baden-Württemberg hic cognitionem familiis colligo.',
+        badge: 'Scientia',
+        lead: 'De neurodiversitate notitiae: de ingenio, ADHS, autismo aliisque modis aliter cogitandi, investigatione fultae.',
         statsTitle: 'Neurodiversitas in numeris',
         stats: [
           { label: 'populi neurodiversi', value: '15–20 %' },
           { label: 'ingenium (IQ 130+)', value: '2 %' },
           { label: 'ADHS apud infantes', value: '~5 %' },
-          { label: 'familiae apud LVH', value: '320' },
         ],
         topicsHeading: 'Argumenta',
         topics: [
@@ -711,21 +663,17 @@ export const t: Record<Locale, Translation> = {
         ],
         articlesHeading: 'Commentationes',
         articlesGermanOnly: 'Commentationes plenae lingua Germanica scribuntur.',
-        ctaTitle: 'Quaeris commutationem?',
-        ctaBody: 'Circulus parentum Nürtingen / Kirchheim-Teck regulariter convenit ad ludendum et colloquendum.',
-        ctaButton: 'Contactum capere →',
-        ctaEmail: 'elterngruppe-nuertingen@lvh-bw.de',
       },
       lab: {
         title: 'Officina',
         badge: 'Officina experimentorum',
         lead: 'Exempla prima, visualizationes interactivae, experimenta. Omnia quae tento et ostendere volo — in via ad intellegentiam productam.',
         demoBadge: 'Demonstratio viva',
-        demoTitle: 'Rete cognitionis de ingenio',
-        demoBody: 'Graphum vi attractivum quod nexus circa ingenium visualizat. Nodos cum mure trahere licet.',
+        demoTitle: 'Rete argumentorum: Architectura Intellegentiae',
+        demoBody: 'Graphum interactivum quod ostendit quomodo intellegentia artificialis, libertas et intellectus cohaereant. Nodos mure trahere licet.',
         experimentsHeading: 'Experimenta',
         experiments: [
-          { title: 'Charts D3.js interactivi', body: 'Visualizationes datorum animatae de statisticis ingenii in Baden-Württemberg.', tech: ['D3.js', 'React', 'SVG'] },
+          { title: 'Charts D3.js interactivi', body: 'Visualizationes datorum animatae et interactivae.', tech: ['D3.js', 'React', 'SVG'] },
           { title: 'Exempla intellegentiae artificialis', body: 'Parva instrumenta intellegentia — a chatbot ad automaticum intellectorem documentorum.', tech: ['TypeScript', 'Claude API', 'Astro'] },
           { title: 'Diagrammata architecturae', body: 'Visualizationes systematum interactivae, schemata fluxus, et infographiae operum meorum.', tech: ['Mermaid', 'Canvas', 'CSS'] },
         ],
@@ -735,23 +683,15 @@ export const t: Record<Locale, Translation> = {
       },
       about: {
         title: 'De Me',
-        badge: 'Privatim',
+        badge: 'De persona',
         name: 'Tobias Oberrauch',
-        role: 'Architectus Intellegentiae · Praefectus AI apud audius',
-        location: 'Holzmaden, Baden-Württemberg',
+        role: 'Dux audius KI GmbH · Praefectus AI gregis audius SE',
         sections: [
           {
             heading: 'Quod ago',
             body: [
-              'Ut praefectus intellegentiae artificialis apud audius usum prudentem AI in societate curo. Ratione habita iudicii moralis, tutelae privatorum, et inventionis.',
+              'Dux sum societatis audius KI GmbH, quae filia est societatis audius SE in bursa notatae. Ut praefectus AI totius gregis usum intellegentiae artificialis curo.',
               'Methodice operor methodis ABDJ inventionis et BMV-8 probationis — eisdem methodis quas in mandatis AII architecturae adhibeo.',
-            ],
-          },
-          {
-            heading: 'De ingenio et cura',
-            body: [
-              'A mense Ianuario anni MMXXVI cum uxore Arkan circulum parentum Nürtingen / Kirchheim-Teck Foederationis Ingenii Baden-Württemberg duco.',
-              'Materia ingenii non est studium secundarium — est altitudo humanitatis ex qua sententia architecti credibilis fit.',
             ],
           },
         ],
@@ -764,10 +704,8 @@ export const t: Record<Locale, Translation> = {
         ],
         steckbriefHeading: 'Index brevis',
         steckbrief: [
-          { label: 'Munus', value: 'Architectus Intellegentiae' },
-          { label: 'Sedes operativa', value: 'audius KI GmbH' },
-          { label: 'Locus', value: 'Holzmaden' },
-          { label: 'Munus voluntarium', value: 'Dux circuli LVH-BW' },
+          { label: 'Munus', value: 'Dux audius KI GmbH' },
+          { label: 'Grex', value: 'Praefectus AI, audius SE' },
           { label: 'In GitHub a', value: 'MMX' },
           { label: 'Codices', value: '97+' },
           { label: 'LinkedIn', value: 'VI cum CC sectatores' },
@@ -850,22 +788,22 @@ export const t: Record<Locale, Translation> = {
       languageLabel: 'Γλῶττα',
     },
     footer: {
-      tagline: 'Τοβίας Ὀβερράουχ · Χολτσμάδην · Ἀρχιτέκτων τῆς Συνέσεως',
+      tagline: 'Τοβίας Ὀβερράουχ · Ἀρχιτέκτων τῆς Συνέσεως',
       imprint: 'Σημείωσις ἐκδότου',
       privacy: 'Περὶ τῶν ἰδιωτικῶν',
     },
     pages: {
       writing: {
         title: 'Γραφή',
-        lead: 'Τὸ γεγραμμένον ἔργον ἐστὶν ἡ κατωτάτη καὶ πλατυτάτη στρώσις τῆς ἀρχιτεκτονικῆς· πᾶσιν ἀνοικτή, αὐθεντίαν δημιουργοῦσα, πᾶσι τοῖς ἄνω συνημμένη.',
+        lead: 'Ἐπιστολή, δοκιμαὶ καὶ βιβλίον παρασκευαζόμενον· γραφαὶ πᾶσιν ἀνοικταὶ περὶ τεχνητῆς νοήσεως, ἐλευθερίας καὶ συνέσεως.',
         sections: [
           {
             heading: 'Ἀρχιτεκτονικὴ τῆς Συνέσεως — Ἐπιστολή',
-            body: 'Κρίσις ἑβδομαδιαία (περὶ ὀκτακοσίων λέξεων) καὶ δοκιμὴ μακροτέρα κατὰ τέσσαρας ἢ ἓξ ἑβδομάδας. Τρόπος· μαρτυρῶν, οὐ προφητεύων. Θέμα· τεχνητὴ νόησις, ἐλευθερία πολιτειῶν, ἐλλιπὲς συνιέναι μεταξὺ Γερμανῶν καὶ Εὐρώπης.',
+            body: 'Κρίσις ἑβδομαδιαία (περὶ ὀκτακοσίων λέξεων) καὶ δοκιμὴ μακροτέρα κατὰ τέσσαρας ἢ ἓξ ἑβδομάδας. Θέμα· τεχνητὴ νόησις, ἐλευθερία πολιτειῶν, ἐλλιπὲς συνιέναι μεταξὺ Γερμανῶν καὶ Εὐρώπης.',
           },
           {
             heading: 'Ἐτήσιος ἀπολογισμός',
-            body: 'AI Sovereignty & Understanding Outlook — ἐτησία ἀνασκόπησις περὶ τεχνητῆς νοήσεως, ἐλευθερίας Εὐρωπαϊκῆς, καὶ πολιτικῆς ἀσυμμετρίας. Τῷ Ἰανουαρίῳ ἐκδίδοται, δωρεάν, ὡς ἄγκυρα διανομῆς.',
+            body: 'AI Sovereignty & Understanding Outlook — ἐτησία ἀνασκόπησις περὶ τεχνητῆς νοήσεως, ἐλευθερίας Εὐρωπαϊκῆς, καὶ πολιτικῆς ἀσυμμετρίας. Τῷ Ἰανουαρίῳ δωρεὰν ἐκδίδοται.',
           },
           {
             heading: 'Βιβλίον',
@@ -893,7 +831,7 @@ export const t: Record<Locale, Translation> = {
       },
       working: {
         title: 'Ἔργον',
-        lead: 'Τὸ βουλευτικὸν ἔργον ἐστὶν ἡ στενωτάτη καὶ τιμιωτάτη στρώσις· ὀλίγη τῇ χωρητικότητι, διὰ στόματος, μυστική. Ἐνταῦθα μέθοδος παραδίδοται, οὐχὶ εἴδησις.',
+        lead: 'Βουλὴ τοῖς πρώτοις ἄρχουσιν· ἰδία, μυστική, ὀλίγαις ἐντολαῖς ὡρισμένη.',
         sections: [
           {
             heading: 'Audius Intelligence Insights (AII)',
@@ -901,28 +839,23 @@ export const t: Record<Locale, Translation> = {
           },
           {
             heading: 'Βουλὴ ἐγγύς',
-            body: 'Βουλὴ συνεχὴς ἀρχηγῷ ἑταιρίας ἔξω τοῦ ἐνεργοῦ ἔργου· ὀκτὼ ἕως δεκαπέντε ἐντολαὶ παράλληλοι, κατάλογος μυστικός, στοματικὴ παράδοσις, μηνιαῖα γραπτὰ ὑπομνήματα, δύο ἕως τέσσαρες συναντήσεις κατὰ πρόσωπον ἀνὰ ἔτος.',
+            body: 'Βουλὴ συνεχὴς καὶ μυστικὴ τοῖς ἀρχηγοῖς· διάλογοι ἴδιοι, μηνιαῖα γραπτὰ ὑπομνήματα, συναντήσεις κατὰ πρόσωπον.',
           },
           {
             heading: 'Λειτουργίαι ἐν συμβουλίοις',
-            body: 'Παρὰ μέσοις ἐμπόροις καὶ οἴκοις οἰκογενειακοῖς οἷς δεῖ μετασχηματισμοῦ AI. Προαπαιτούμενα· πιστὴ ἀνεξαρτησία ἀπὸ τοῦ ἐνεργοῦ ἔργου, φωνὴ δημοσία, μέθοδος βεβαία.',
-          },
-          {
-            heading: 'Περὶ τῆς ἰδιοφυΐας καὶ τοῦ ἀνθρωπίνου βάθους',
-            body: 'Λειτουργία ἐθελουσία ἡγουμένου κύκλου γονέων παρὰ τῷ LVH Baden-Württemberg, μετὰ τῆς γυναικός μου Ἀρκάν. Ἡ μελέτη τῆς ἰδιοφυΐας, τῆς νοήσεως, καὶ τῆς γλώττης οὐκ ἔστι σκηνὴ δευτέρα — ἐστὶ τὸ ἀνθρώπινον θεμέλιον τῆς θέσεως τοῦ ἀρχιτέκτονος.',
+            body: 'Τοῖς μέσοις ἐμπόροις καὶ ταῖς οἰκογενειακαῖς ἑταιρίαις ταῖς τὴν τεχνητὴν νόησιν εἰσαγούσαις· κρίσις ἐλευθέρα, μέθοδος δεδοκιμασμένη, ἐμπειρία τῶν ἔργων.',
           },
         ],
       },
       giftedness: {
         title: 'Νευροποικιλία',
-        badge: 'Γνῶσις καὶ Ἐμπειρία',
-        lead: 'Εἰδήσεις, ἔρευναι καὶ προσωπικαὶ ἐμπειρίαι περὶ τῆς νευροποικιλίας — εὐφυΐας, ADHS, αὐτισμοῦ καὶ ἄλλων τρόπων τοῦ ἄλλως νοεῖν παρὰ παισὶ καὶ τελείοις. Ὡς ἡγούμενος κύκλου γονέων παρὰ τῷ LVH Baden-Württemberg ἐνταῦθα γνῶσιν ταῖς οἰκογενείαις συνάγω.',
+        badge: 'Γνῶσις',
+        lead: 'Εἰδήσεις περὶ τῆς νευροποικιλίας — εὐφυΐας, ADHS, αὐτισμοῦ καὶ ἄλλων τρόπων τοῦ ἄλλως νοεῖν, ἐκ τῆς ἐρεύνης.',
         statsTitle: 'Ἡ νευροποικιλία ἐν ἀριθμοῖς',
         stats: [
           { label: 'τοῦ λαοῦ νευροποίκιλοι', value: '15–20 %' },
           { label: 'εὐφυΐα (IQ 130+)', value: '2 %' },
           { label: 'ADHS παρὰ παισίν', value: '~5 %' },
-          { label: 'οἰκογένειαι ἐν τῷ LVH', value: '320' },
         ],
         topicsHeading: 'Θέματα',
         topics: [
@@ -933,21 +866,17 @@ export const t: Record<Locale, Translation> = {
         ],
         articlesHeading: 'Δοκιμαί',
         articlesGermanOnly: 'Αἱ πλήρεις δοκιμαὶ νῦν γερμανιστὶ ἐκδίδονται.',
-        ctaTitle: 'Ζητεῖς ἀνταλλαγήν;',
-        ctaBody: 'Ὁ κύκλος γονέων Nürtingen / Kirchheim-Teck τακτικῶς συνέρχεται πρὸς τὸ παίζειν καὶ λέγειν.',
-        ctaButton: 'Ἐπαφὴν λαμβάνειν →',
-        ctaEmail: 'elterngruppe-nuertingen@lvh-bw.de',
       },
       lab: {
         title: 'Ἐργαστήριον',
         badge: 'Ἐργαστήριον πειραμάτων',
         lead: 'Πρῶτα δείγματα, διαδραστικαὶ εἰκόνες καὶ πειράματα. Πάντα ἃ δοκιμάζω καὶ δείκνυμι — ἐν τῇ ὁδῷ πρὸς προϊοῦσαν νόησιν.',
         demoBadge: 'Ζῶσα ἐπίδειξις',
-        demoTitle: 'Δίκτυον γνώσεως περὶ εὐφυΐας',
-        demoBody: 'Γράφημα δυναμικὸν τὸ ὁποῖον τοὺς δεσμοὺς περὶ εὐφυΐας εἰκονίζει. Τοὺς κόμβους ἕλκειν τῷ μυῒ ἔξεστιν.',
+        demoTitle: 'Δίκτυον θεμάτων· Ἀρχιτεκτονικὴ τῆς Συνέσεως',
+        demoBody: 'Γράφημα διαδραστικὸν ὃ δείκνυσι πῶς τεχνητὴ νόησις, ἐλευθερία καὶ σύνεσις συνέχονται. Τοὺς κόμβους ἕλκειν τῷ μυῒ ἔξεστιν.',
         experimentsHeading: 'Πειράματα',
         experiments: [
-          { title: 'Διαδραστικὰ διαγράμματα D3.js', body: 'Κινούμεναι εἰκόνες δεδομένων περὶ στατιστικῶν εὐφυΐας ἐν Baden-Württemberg.', tech: ['D3.js', 'React', 'SVG'] },
+          { title: 'Διαδραστικὰ διαγράμματα D3.js', body: 'Κινούμεναι καὶ διαδραστικαὶ εἰκόνες δεδομένων.', tech: ['D3.js', 'React', 'SVG'] },
           { title: 'Πρωτότυπα τεχνητῆς νοήσεως', body: 'Μικρὰ ὄργανα νοερά — ἀπὸ chatbot ἕως αὐτομάτου ἐννοοῦντος ἐγγράφων.', tech: ['TypeScript', 'Claude API', 'Astro'] },
           { title: 'Διαγράμματα ἀρχιτεκτονικῆς', body: 'Διαδραστικαὶ εἰκόνες συστημάτων, σχήματα ῥοῆς, καὶ ἀπεικονίσεις τῶν ἔργων μου.', tech: ['Mermaid', 'Canvas', 'CSS'] },
         ],
@@ -957,23 +886,15 @@ export const t: Record<Locale, Translation> = {
       },
       about: {
         title: 'Περὶ Ἐμοῦ',
-        badge: 'Ἰδίᾳ',
+        badge: 'Περὶ τοῦ ἀνδρός',
         name: 'Τοβίας Ὀβερράουχ',
-        role: 'Ἀρχιτέκτων τῆς Συνέσεως · Ἐπιστάτης AI παρὰ τῷ audius',
-        location: 'Χολτσμάδην, Baden-Württemberg',
+        role: 'Ἡγεμὼν τῆς audius KI GmbH · Ἐπιστάτης AI τῆς audius SE',
         sections: [
           {
             heading: 'Ἔργον',
             body: [
-              'Ὡς ἐπιστάτης τῆς τεχνητῆς νοήσεως παρὰ τῷ audius τὴν χρῆσιν AI ἐν τῇ ἑταιρίᾳ μετὰ φροντίδος διοικῶ — μετὰ λόγου ἠθικοῦ, φυλακῆς ἰδιωτικῶν, καὶ καινοτομίας.',
+              'Ἡγεμών εἰμι τῆς audius KI GmbH, θυγατρὸς τῆς audius SE. Ὡς ἐπιστάτης AI τῆς ὅλης ὁμάδος τῆς χρήσεως τῆς τεχνητῆς νοήσεως ἐπιμελοῦμαι.',
               'Μεθόδῳ χρῶμαι τῇ ABDJ εὑρέσει καὶ τῇ BMV-8 ἐξετάσει — ταῖς αὐταῖς μεθόδοις αἷς ἐν ταῖς ἐντολαῖς AII τῆς ἀρχιτεκτονικῆς πράξεως χρῶμαι.',
-            ],
-          },
-          {
-            heading: 'Εὐφυΐα καὶ μέλημα',
-            body: [
-              'Ἀπὸ Ἰανουαρίου μηνὸς τοῦ 2026 ἔτους μετὰ τῆς γυναικός μου Ἀρκὰν τὸν κύκλον γονέων Nürtingen / Kirchheim-Teck τοῦ LVH Baden-Württemberg ἡγοῦμαι.',
-              'Τὸ θέμα τῆς εὐφυΐας οὐκ ἔστι πάρεργον — ἐστὶ τὸ ἀνθρώπινον βάθος ἐξ οὗ ἡ θέσις τοῦ ἀρχιτέκτονος πιθανὴ γίγνεται.',
             ],
           },
         ],
@@ -986,10 +907,8 @@ export const t: Record<Locale, Translation> = {
         ],
         steckbriefHeading: 'Σύνοψις',
         steckbrief: [
-          { label: 'Λειτουργία', value: 'Ἀρχιτέκτων τῆς Συνέσεως' },
-          { label: 'Βάσις ἐνεργείας', value: 'audius KI GmbH' },
-          { label: 'Τόπος', value: 'Holzmaden' },
-          { label: 'Ἐθελοντία', value: 'Ἡγούμενος κύκλου LVH-BW' },
+          { label: 'Λειτουργία', value: 'Ἡγεμὼν τῆς audius KI GmbH' },
+          { label: 'Ὁμάς', value: 'Ἐπιστάτης AI, audius SE' },
           { label: 'Ἐν GitHub ἀπό', value: '2010' },
           { label: 'Κώδικες', value: '97+' },
           { label: 'LinkedIn', value: '6.200+ ἑπόμενοι' },

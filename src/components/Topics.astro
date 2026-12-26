@@ -27,12 +27,6 @@ const topics = [
     teaser: pio.metaDescription,
   },
   {
-    href: getExtraPath(locale, 'giftedness'),
-    badge: tr.pages.giftedness.badge,
-    title: tr.pages.giftedness.title,
-    teaser: tr.pages.giftedness.lead,
-  },
-  {
     href: getExtraPath(locale, 'lab'),
     badge: tr.pages.lab.badge,
     title: tr.pages.lab.title,
@@ -70,7 +64,7 @@ const topics = [
   }
   .topics-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 1.25rem;
   }
   .topic-card {

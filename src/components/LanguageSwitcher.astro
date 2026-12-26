@@ -32,6 +32,10 @@ function urlFor(target: Locale): string {
   // First segment carries the route key
   const [first] = stripped.split('/');
 
+  // Rechtstexte gibt es nur auf Deutsch
+  if (first === 'impressum' || first === 'datenschutz') {
+    return target === 'de' ? pathname : getLocalePath(target);
+  }
   if (slugToPillar[first]) {
     return getPillarPath(target, slugToPillar[first]);
   }

@@ -1,6 +1,7 @@
 ---
 import type { Locale } from '../i18n/config';
 import { t } from '../i18n/translations';
+import { PRIVACY_PATH } from '../config/site';
 
 interface Props {
   locale: Locale;
@@ -37,7 +38,7 @@ const n = t[locale].newsletter;
       />
       <button type="submit">{n.submit}</button>
       <p class="newsletter-meta">{n.frequency}</p>
-      <p class="newsletter-consent">{n.consent}</p>
+      <p class="newsletter-consent">{n.consent} <a href={PRIVACY_PATH} hreflang="de">{t[locale].footer.privacy}</a></p>
     </form>
   </div>
 </section>

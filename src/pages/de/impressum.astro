@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import { CONTACT_EMAIL } from '../../config/site';
+
+// Anschrift kommt aus der Umgebung, damit sie nicht im öffentlichen Repository steht.
+const address = (import.meta.env.IMPRINT_ADDRESS ?? process.env.IMPRINT_ADDRESS ?? '')
+  .split('|')
+  .map((line: string) => line.trim())
+  .filter(Boolean);
+---
+
+<Base title="Impressum" description="Impressum von tobiasoberrauch.de" locale="de" noindex singleLocale>
+  <article class="legal">
+    <h1>Impressum</h1>
+
+    <h2>Angaben gemäß § 5 DDG</h2>
+    <p>
+      Tobias Oberrauch<br />
+      {address.length > 0
+        ? address.map((line: string) => <>{line}<br /></>)
+        : <strong>Anschrift wird ergänzt.</strong>}
+    </p>
+
+    <h2>Kontakt</h2>
+    <p>E-Mail: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+
+    <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+    <p>Tobias Oberrauch, Anschrift wie oben</p>
+  </article>
+</Base>
+
+<style>
+  .legal { max-width: 720px; }
+  .legal h2 { font-size: 1.25rem; margin-top: 2rem; }
+</style>

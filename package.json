@@ -21,6 +21,8 @@
     "@astrojs/react": "^5.0.3",
     "@astrojs/sitemap": "^3.7.2",
     "@astrojs/vercel": "^10.0.4",
+    "@fontsource-variable/fraunces": "^6.0.0",
+    "@fontsource-variable/outfit": "^6.0.0",
     "@keystatic/astro": "^5.0.6",
     "@keystatic/core": "^0.5.50",
     "@noble/ciphers": "^1.0.0",

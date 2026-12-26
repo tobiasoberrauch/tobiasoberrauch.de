@@ -1,5 +1,6 @@
 ---
 import { t } from '../i18n/translations';
+import { CONTACT_EMAIL } from '../config/site';
 import type { Locale } from '../i18n/config';
 
 interface Props {
@@ -34,10 +35,6 @@ const projects = [
   <div class="hero-meta">
     <h2 class="hero-name">{p.name}</h2>
     <p class="hero-role">{p.role}</p>
-    <p class="hero-location">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-      {p.location}
-    </p>
   </div>
 </div>
 
@@ -104,7 +101,7 @@ const projects = [
 <section class="contact-section scroll-reveal">
   <h2>{p.contactHeading}</h2>
   <div class="contact-cards">
-    <a href="mailto:tobias.oberrauch@gmx.de" class="contact-card">
+    <a href={`mailto:${CONTACT_EMAIL}`} class="contact-card">
       <div class="contact-icon">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
           <rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 4L12 13L2 4"/>
@@ -112,7 +109,7 @@ const projects = [
       </div>
       <div>
         <div class="contact-label">{p.contactLabels.email}</div>
-        <div class="contact-value">tobias.oberrauch@gmx.de</div>
+        <div class="contact-value">{CONTACT_EMAIL}</div>
       </div>
     </a>
     <a href="https://github.com/tobiasoberrauch" target="_blank" rel="noopener" class="contact-card">
@@ -188,14 +185,6 @@ const projects = [
     color: var(--color-accent);
     font-weight: 500;
     margin: 0 0 0.35rem;
-  }
-  .hero-location {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-size: 0.9rem;
-    color: var(--color-muted);
-    margin: 0;
   }
   .about-grid {
     display: grid;

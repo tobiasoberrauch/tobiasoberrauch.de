@@ -1,7 +1,12 @@
 ---
+// Schriften lokal ausliefern: kein Abruf bei Google
+import '@fontsource-variable/fraunces/opsz.css';
+import '@fontsource-variable/fraunces/opsz-italic.css';
+import '@fontsource-variable/outfit';
 import Analytics from '@vercel/analytics/astro';
 import LanguageSwitcher from '../components/LanguageSwitcher.astro';
 import { t } from '../i18n/translations';
+import { CONTACT_EMAIL, IMPRINT_PATH, PRIVACY_PATH } from '../config/site';
 import {
   getLocalePath,
   getPillarPath,
@@ -28,6 +33,8 @@ interface Props {
   ogImage?: string;
   ogType?: string;
   noindex?: boolean;
+  /** Seite existiert nur in dieser Sprache: keine hreflang-Verweise ausgeben. */
+  singleLocale?: boolean;
   locale?: Locale;
 }
 
@@ -38,6 +45,7 @@ const {
   ogImage = '/images/tobias-audius.webp',
   ogType = 'website',
   noindex = false,
+  singleLocale = false,
   locale = 'de',
 } = Astro.props;
 
@@ -92,28 +100,21 @@ const jsonLd = {
       name: 'Tobias Oberrauch',
       url: 'https://tobiasoberrauch.de/',
       image: 'https://tobiasoberrauch.de/images/tobias-audius.webp',
-      jobTitle: 'Architekt des Verstehens',
+      jobTitle: 'CEO audius KI GmbH, Group AI Officer audius SE',
       worksFor: {
         '@type': 'Organization',
-        name: 'audius',
+        name: 'audius KI GmbH',
         url: 'https://www.audius.de',
       },
       sameAs: [
         'https://github.com/tobiasoberrauch',
         'https://de.linkedin.com/in/tobiasoberrauch',
       ],
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Holzmaden',
-        addressRegion: 'Baden-Württemberg',
-        addressCountry: 'DE',
-      },
       knowsAbout: [
         'Künstliche Intelligenz',
         'Geopolitik',
         'Interkulturelle Verständigung',
         'KI-Souveränität',
-        'Hochbegabung',
       ],
     },
     {
@@ -138,10 +139,10 @@ const jsonLd = {
   <title>{fullTitle}</title>
   <meta name="description" content={metaDescription} />
   <link rel="canonical" href={canonicalURL.href} />
-  {alternates.map((alt) => (
+  {!singleLocale && alternates.map((alt) => (
     <link rel="alternate" hreflang={alt.lang} href={alt.href} />
   ))}
-  <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site).href} />
+  {!singleLocale && <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site).href} />}
   {noindex && <meta name="robots" content="noindex, nofollow" />}
 
   <!-- Favicon -->
@@ -230,7 +231,9 @@ const jsonLd = {
         <p>{tr.footer.tagline}</p>
       </div>
       <div class="footer-right">
-        <a href="mailto:tobias.oberrauch@gmx.de">E-Mail</a>
+        <a href={IMPRINT_PATH} hreflang="de">{tr.footer.imprint}</a>
+        <a href={PRIVACY_PATH} hreflang="de">{tr.footer.privacy}</a>
+        <a href={`mailto:${CONTACT_EMAIL}`}>E-Mail</a>
         <a href="https://github.com/tobiasoberrauch" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
@@ -442,7 +445,9 @@ const jsonLd = {
 
   .footer-right {
     display: flex;
-    gap: 1.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1.5rem;
   }
   .footer-right a {
     color: var(--color-muted);

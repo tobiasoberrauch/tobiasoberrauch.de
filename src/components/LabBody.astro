@@ -1,6 +1,7 @@
 ---
 import ForceGraph from './ForceGraph';
 import { t } from '../i18n/translations';
+import { CONTACT_EMAIL } from '../config/site';
 import type { Locale } from '../i18n/config';
 
 interface Props {
@@ -53,7 +54,7 @@ const p = t[locale].pages.lab;
 <section class="cta scroll-reveal">
   <div class="cta-inner">
     <p>{p.ctaText}</p>
-    <a href="mailto:tobias.oberrauch@gmx.de">{p.ctaLink}</a>
+    <a href={`mailto:${CONTACT_EMAIL}`}>{p.ctaLink}</a>
   </div>
 </section>
 

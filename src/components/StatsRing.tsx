@@ -82,7 +82,7 @@ export default function StatsRing({ value, max, label, suffix = '', color = '#B4
           textAnchor="middle"
           dominantBaseline="central"
           style={{
-            fontFamily: "'Fraunces', Georgia, serif",
+            fontFamily: "'Fraunces Variable', Georgia, serif",
             fontSize: size * 0.28,
             fontWeight: 700,
             fill: '#1C1917',
@@ -96,7 +96,7 @@ export default function StatsRing({ value, max, label, suffix = '', color = '#B4
           textAnchor="middle"
           dominantBaseline="central"
           style={{
-            fontFamily: "'Outfit', sans-serif",
+            fontFamily: "'Outfit Variable', sans-serif",
             fontSize: size * 0.1,
             fontWeight: 400,
             fill: '#78716C',

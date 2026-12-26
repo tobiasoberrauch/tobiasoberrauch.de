@@ -18,39 +18,38 @@ interface Link {
 }
 
 const NODES_DATA: Omit<Node, 'x' | 'y' | 'vx' | 'vy'>[] = [
-  { id: 'hb', label: 'Hochbegabung', color: '#B45309', radius: 24, group: 0 },
-  { id: 'iq', label: 'IQ ≥ 130', color: '#D97706', radius: 16, group: 1 },
-  { id: 'kreativ', label: 'Kreativität', color: '#4D7C6A', radius: 14, group: 1 },
-  { id: 'sens', label: 'Sensibilität', color: '#4D7C6A', radius: 14, group: 1 },
-  { id: 'perfekt', label: 'Perfektionismus', color: '#92400E', radius: 13, group: 2 },
-  { id: 'schule', label: 'Schule', color: '#D97706', radius: 16, group: 2 },
-  { id: 'unter', label: 'Unterforderung', color: '#92400E', radius: 13, group: 2 },
-  { id: 'foerder', label: 'Förderung', color: '#4D7C6A', radius: 15, group: 3 },
-  { id: 'skip', label: 'Überspringen', color: '#78716C', radius: 11, group: 3 },
-  { id: 'enrich', label: 'Enrichment', color: '#78716C', radius: 11, group: 3 },
-  { id: 'eltern', label: 'Elterngruppe', color: '#B45309', radius: 15, group: 4 },
-  { id: 'lvh', label: 'LVH BaWü', color: '#B45309', radius: 14, group: 4 },
-  { id: 'test', label: 'Testung', color: '#D97706', radius: 13, group: 1 },
-  { id: 'async', label: 'Asynchronie', color: '#4D7C6A', radius: 12, group: 1 },
+  { id: 'kern', label: 'Verstehen', color: '#B45309', radius: 24, group: 0 },
+  { id: 'ki', label: 'KI', color: '#D97706', radius: 16, group: 1 },
+  { id: 'modelle', label: 'Modelle', color: '#D97706', radius: 13, group: 1 },
+  { id: 'agenten', label: 'Agenten', color: '#D97706', radius: 13, group: 1 },
+  { id: 'souv', label: 'Souveränität', color: '#4D7C6A', radius: 16, group: 2 },
+  { id: 'lokal', label: 'Lokale KI', color: '#4D7C6A', radius: 13, group: 2 },
+  { id: 'daten', label: 'Datenschutz', color: '#4D7C6A', radius: 13, group: 2 },
+  { id: 'geo', label: 'Geopolitik', color: '#92400E', radius: 15, group: 3 },
+  { id: 'europa', label: 'Europa', color: '#92400E', radius: 13, group: 3 },
+  { id: 'kultur', label: 'Interkultur', color: '#B45309', radius: 15, group: 4 },
+  { id: 'sprache', label: 'Sprache', color: '#B45309', radius: 13, group: 4 },
+  { id: 'urteil', label: 'Urteilskraft', color: '#78716C', radius: 14, group: 5 },
+  { id: 'mittel', label: 'Mittelstand', color: '#78716C', radius: 12, group: 5 },
 ];
 
 const LINKS_DATA: Link[] = [
-  { source: 'hb', target: 'iq' },
-  { source: 'hb', target: 'kreativ' },
-  { source: 'hb', target: 'sens' },
-  { source: 'hb', target: 'schule' },
-  { source: 'hb', target: 'foerder' },
-  { source: 'hb', target: 'eltern' },
-  { source: 'hb', target: 'test' },
-  { source: 'sens', target: 'perfekt' },
-  { source: 'sens', target: 'async' },
-  { source: 'schule', target: 'unter' },
-  { source: 'schule', target: 'foerder' },
-  { source: 'foerder', target: 'skip' },
-  { source: 'foerder', target: 'enrich' },
-  { source: 'eltern', target: 'lvh' },
-  { source: 'unter', target: 'perfekt' },
-  { source: 'iq', target: 'test' },
+  { source: 'kern', target: 'ki' },
+  { source: 'kern', target: 'souv' },
+  { source: 'kern', target: 'geo' },
+  { source: 'kern', target: 'kultur' },
+  { source: 'kern', target: 'urteil' },
+  { source: 'ki', target: 'modelle' },
+  { source: 'ki', target: 'agenten' },
+  { source: 'modelle', target: 'lokal' },
+  { source: 'souv', target: 'lokal' },
+  { source: 'souv', target: 'daten' },
+  { source: 'souv', target: 'europa' },
+  { source: 'geo', target: 'europa' },
+  { source: 'kultur', target: 'sprache' },
+  { source: 'sprache', target: 'modelle' },
+  { source: 'urteil', target: 'mittel' },
+  { source: 'mittel', target: 'ki' },
 ];
 
 export default function ForceGraph() {
@@ -242,7 +241,7 @@ export default function ForceGraph() {
 
         // Label
         ctx.fillStyle = '#1C1917';
-        ctx.font = `${isHL ? 500 : 400} ${n.radius < 14 ? 9 : 10}px Outfit, sans-serif`;
+        ctx.font = `${isHL ? 500 : 400} ${n.radius < 14 ? 9 : 10}px 'Outfit Variable', sans-serif`;
         ctx.textAlign = 'center';
         ctx.fillText(n.label, n.x, n.y + n.radius + 14);
       }
